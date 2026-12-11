@@ -152,8 +152,9 @@ Latest local run on a single Uvicorn process (`500` requests, concurrency `16`):
 
 See [artifact status and reproduction](docs/ARTIFACT_STATUS.md) for which
 artifacts are currently materialized, which require the official Kaggle archive,
-and the exact commands to generate them. Docker image verification runs in CI;
-local Docker verification requires a running Docker daemon.
+and the exact commands to generate them. The committed CI workflow verifies the
+Docker image on its next remote run; local Docker verification requires a
+running Docker daemon.
 
 ## Claim Boundary
 
