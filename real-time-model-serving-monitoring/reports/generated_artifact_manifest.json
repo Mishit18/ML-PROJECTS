@@ -1,6 +1,11 @@
 {
   "claim_boundary": "Generated locally from the official authenticated Kaggle Home Credit download; source archive and SQLite feature store are intentionally not committed.",
   "feature_contract_sha256": "9f06f7947d22cd0d6469e1fac9aa532e226aed7907972497aec47aa060f19670",
+  "training_data_snapshot": {
+    "archive_filename": "home-credit-model-input.zip",
+    "archive_sha256": "514c02c2a7cb1a651dfefa58c2b0011f659b38bf63b311dc483dfe9b38c8ed16",
+    "source": "official authenticated Kaggle Home Credit Default Risk download"
+  },
   "feature_store": {
     "path": "artifacts\\feature_store.sqlite",
     "bytes": 658726912,
