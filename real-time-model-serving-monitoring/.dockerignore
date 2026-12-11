@@ -1,0 +1,14 @@
+# Default-deny build context: only runtime code and the immutable serving bundle
+# enter the image. Raw competition data, SQLite feature snapshots, reports, tests
+# and local developer files remain outside the container.
+*
+!Dockerfile
+!requirements.txt
+!src/
+!src/**
+!artifacts/
+!artifacts/model.joblib
+!artifacts/calibrator.joblib
+!artifacts/model_metadata.json
+!artifacts/baseline_stats.json
+!artifacts/feature_contract.json

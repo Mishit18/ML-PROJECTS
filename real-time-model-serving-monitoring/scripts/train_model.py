@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from datetime import datetime, timezone
@@ -41,6 +42,14 @@ def metric_bundle(y_true, probability: np.ndarray) -> dict[str, float]:
         "brier_score": float(brier_score_loss(y_true, probability)),
         "ece_10bin": float(expected_calibration_error(y_true, probability)),
     }
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def write_model_card(metadata: dict[str, object]) -> None:
@@ -142,6 +151,11 @@ def main() -> None:
         "model_version": datetime.now(timezone.utc).strftime("lgbm-home-credit-%Y%m%d%H%M%S"),
         "algorithm": "LightGBMClassifier",
         "dataset": "Home Credit Default Risk public competition data",
+        "training_data_snapshot": {
+            "archive_filename": args.archive.name,
+            "archive_sha256": file_sha256(args.archive),
+            "source": "official authenticated Kaggle Home Credit Default Risk download",
+        },
         "applications": int(provenance["applications"]),
         "behavioral_records": int(provenance["bureau_records"] + provenance["previous_application_records"] + provenance["installment_records"]),
         "feature_names": feature_names,

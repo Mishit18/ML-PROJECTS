@@ -60,7 +60,7 @@ Feature PSI answers whether input distributions changed. Score drift adds two do
 - **Prediction PSI**: whether the calibrated default-probability distribution changed.
 - **Two-sample KS distance**: the largest separation between baseline and current score CDFs.
 
-Artifact lineage returns SHA-256 hashes for each loaded artifact, making it possible to identify exactly which model, calibrator and metadata bundle produced a decision. It is local artifact lineage; a production registry would additionally retain training-data snapshots, source commit, approval records and deployment history.
+Artifact lineage returns SHA-256 hashes for each loaded artifact, making it possible to identify exactly which model, calibrator and metadata bundle produced a decision. The generated training metadata also records the SHA-256 of the exact source archive, while the local registry records the project-scoped source commit, approval state and deployment-transition history. This remains local lineage rather than a managed enterprise registry.
 
 ## Feature parity and policy analysis upgrade
 
@@ -152,9 +152,9 @@ Latest local run on a single Uvicorn process (`500` requests, concurrency `16`):
 
 See [artifact status and reproduction](docs/ARTIFACT_STATUS.md) for which
 artifacts are currently materialized, which require the official Kaggle archive,
-and the exact commands to generate them. The committed CI workflow verifies the
-Docker image on its next remote run; local Docker verification requires a
-running Docker daemon.
+and the exact commands to generate them. The monorepo-root CI workflow has
+verified the Docker image and `/ready`; the image context uses a strict
+allow-list so raw source data and local SQLite stores are excluded.
 
 ## Claim Boundary
 

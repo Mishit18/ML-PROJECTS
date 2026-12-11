@@ -31,9 +31,11 @@ def main() -> None:
         feature_rows = connection.execute("SELECT COUNT(*) FROM applicant_feature_snapshot").fetchone()[0]
         contracts = connection.execute("SELECT COUNT(DISTINCT feature_contract_sha256) FROM applicant_feature_snapshot").fetchone()[0]
     contract = json.loads((artifacts / "feature_contract.json").read_text(encoding="utf-8"))
+    metadata = json.loads((artifacts / "model_metadata.json").read_text(encoding="utf-8"))
     manifest = {
         "claim_boundary": "Generated locally from the official authenticated Kaggle Home Credit download; source archive and SQLite feature store are intentionally not committed.",
         "feature_contract_sha256": contract["contract_sha256"],
+        "training_data_snapshot": metadata.get("training_data_snapshot"),
         "feature_store": {**file_evidence(feature_store), "applicant_rows": int(feature_rows), "distinct_contracts": int(contracts)},
         "fairness_report": file_evidence(reports / "fairness_report.json"),
         "policy_frontier": file_evidence(reports / "policy_frontier.json"),

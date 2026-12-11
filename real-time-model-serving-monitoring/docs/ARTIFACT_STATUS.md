@@ -8,8 +8,9 @@
 - `artifacts/baseline_stats.json`: feature baseline and training medians.
 - `artifacts/feature_contract.json`: materialized from the saved model metadata; its SHA-256 contract identity is validated by serving.
 - `reports/load_benchmark.json`: measured single-process local benchmark, including host and request conditions.
-- `.github/workflows/ci.yml`: committed CI workflow that verifies the contract,
-  tests, then builds and starts the Docker image on its next remote run.
+- `../.github/workflows/ml-serving-ci.yml`: monorepo-root GitHub Actions workflow
+  for this project. It materializes the contract, runs tests, builds the image,
+  starts the container, and checks `/ready`.
 
 ## Generated from the official Kaggle archive
 
@@ -43,10 +44,11 @@ point-in-time limitation.
 
 ## Docker verification
 
-The Dockerfile could not be locally executed because the Docker Desktop daemon
-was unavailable. The committed GitHub Actions workflow will build and start the
-image on its next push or pull-request run. A local build additionally requires
-a running Docker daemon:
+Docker was successfully built and started locally after Docker Desktop was
+available, and the GitHub Actions run `48842507741` also built the image,
+started the container, and passed `/ready`. The `.dockerignore` uses a strict
+allow-list so raw Kaggle data, SQLite snapshots and reports never enter the
+image build context. A local verification command is:
 
 ```bash
 docker build --tag credit-risk-serving:local .
