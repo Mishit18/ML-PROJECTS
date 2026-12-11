@@ -1,5 +1,5 @@
 {
-  "model_version": "lgbm-home-credit-20260817223051",
+  "model_version": "lgbm-home-credit-20261211175233",
   "algorithm": "LightGBMClassifier",
   "dataset": "Home Credit Default Risk public competition data",
   "applications": 307511,
@@ -73,5 +73,8 @@
     "brier_score": 0.06667433847909193,
     "ece_10bin": 0.002475870227885941
   },
-  "calibration": "isotonic fitted only on validation split"
+  "calibration": "isotonic fitted only on validation split",
+  "feature_contract_version": "home-credit-feature-contract-v1",
+  "feature_contract_sha256": "9f06f7947d22cd0d6469e1fac9aa532e226aed7907972497aec47aa060f19670",
+  "policy_analysis_report": "reports/policy_frontier.json"
 }

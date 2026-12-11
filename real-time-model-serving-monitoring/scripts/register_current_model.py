@@ -17,7 +17,11 @@ from src.ml_monitoring.registry import register_model
 
 def git_commit() -> str:
     try:
-        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=PROJECT_ROOT, text=True).strip()
+        # This repository is part of a monorepo. Scope lineage to the most recent
+        # commit that touched this project, rather than an unrelated sibling.
+        return subprocess.check_output(
+            ["git", "log", "-1", "--format=%H", "--", "."], cwd=PROJECT_ROOT, text=True
+        ).strip()
     except (OSError, subprocess.CalledProcessError):
         return "unavailable"
 

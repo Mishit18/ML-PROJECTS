@@ -1,0 +1,21 @@
+{
+  "claim_boundary": "Generated locally from the official authenticated Kaggle Home Credit download; source archive and SQLite feature store are intentionally not committed.",
+  "feature_contract_sha256": "9f06f7947d22cd0d6469e1fac9aa532e226aed7907972497aec47aa060f19670",
+  "feature_store": {
+    "path": "artifacts\\feature_store.sqlite",
+    "bytes": 658726912,
+    "sha256": "985f3dae2176604e62afc52cc9b965bb59150589a75e2a3c6a6d6d8ce2778850",
+    "applicant_rows": 307511,
+    "distinct_contracts": 1
+  },
+  "fairness_report": {
+    "path": "reports\\fairness_report.json",
+    "bytes": 1784,
+    "sha256": "ae0ab7cc4eb7f0301f9b067cdd8d4a99ba2c9563d9a7c869e75df1f63d6f57de"
+  },
+  "policy_frontier": {
+    "path": "reports\\policy_frontier.json",
+    "bytes": 4978,
+    "sha256": "3010356a24a06498d9ed90909b7e98c869f6d828c901c1c319e36b1c08dca16c"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "assumptions": {
+    "loss_given_default": 0.45,
+    "opportunity_cost_rate": 0.02
+  },
+  "recommended_threshold_under_assumptions": {
+    "pd_threshold": 0.041558,
+    "approval_rate": 0.453596,
+    "expected_default_loss": 142238678.940123,
+    "expected_decline_opportunity_cost": 251353862.252932,
+    "modeled_total_decision_cost": 393592541.193055
+  },
+  "frontier": [
+    {
+      "pd_threshold": 0.010089,
+      "approval_rate": 0.056518,
+      "expected_default_loss": 5693398.219152,
+      "expected_decline_opportunity_cost": 477049138.059778,
+      "modeled_total_decision_cost": 482742536.27893
+    },
+    {
+      "pd_threshold": 0.012911,
+      "approval_rate": 0.118434,
+      "expected_default_loss": 15803421.643374,
+      "expected_decline_opportunity_cost": 441080807.184188,
+      "modeled_total_decision_cost": 456884228.827562
+    },
+    {
+      "pd_threshold": 0.01844,
+      "approval_rate": 0.190843,
+      "expected_default_loss": 32377752.772984,
+      "expected_decline_opportunity_cost": 399062436.163281,
+      "modeled_total_decision_cost": 431440188.936266
+    },
+    {
+      "pd_threshold": 0.01928,
+      "approval_rate": 0.224315,
+      "expected_default_loss": 40979542.749527,
+      "expected_decline_opportunity_cost": 379616019.120017,
+      "modeled_total_decision_cost": 420595561.869543
+    },
+    {
+      "pd_threshold": 0.02924,
+      "approval_rate": 0.25226,
+      "expected_default_loss": 50509513.752401,
+      "expected_decline_opportunity_cost": 363657608.236811,
+      "modeled_total_decision_cost": 414167121.989212
+    },
+    {
+      "pd_threshold": 0.031376,
+      "approval_rate": 0.301147,
+      "expected_default_loss": 70786868.4708,
+      "expected_decline_opportunity_cost": 335835790.112073,
+      "modeled_total_decision_cost": 406622658.582874
+    },
+    {
+      "pd_threshold": 0.036273,
+      "approval_rate": 0.427125,
+      "expected_default_loss": 128507838.421682,
+      "expected_decline_opportunity_cost": 265427973.784335,
+      "modeled_total_decision_cost": 393935812.206016
+    },
+    {
+      "pd_threshold": 0.041558,
+      "approval_rate": 0.453596,
+      "expected_default_loss": 142238678.940123,
+      "expected_decline_opportunity_cost": 251353862.252932,
+      "modeled_total_decision_cost": 393592541.193055
+    },
+    {
+      "pd_threshold": 0.049581,
+      "approval_rate": 0.530102,
+      "expected_default_loss": 188052620.642764,
+      "expected_decline_opportunity_cost": 210904277.079716,
+      "modeled_total_decision_cost": 398956897.72248
+    },
+    {
+      "pd_threshold": 0.060552,
+      "approval_rate": 0.586598,
+      "expected_default_loss": 229895941.995967,
+      "expected_decline_opportunity_cost": 181574589.15097,
+      "modeled_total_decision_cost": 411470531.146937
+    },
+    {
+      "pd_threshold": 0.072573,
+      "approval_rate": 0.609318,
+      "expected_default_loss": 250674210.78289,
+      "expected_decline_opportunity_cost": 169773252.073722,
+      "modeled_total_decision_cost": 420447462.856612
+    },
+    {
+      "pd_threshold": 0.07764,
+      "approval_rate": 0.653067,
+      "expected_default_loss": 291607048.147198,
+      "expected_decline_opportunity_cost": 147359733.509913,
+      "modeled_total_decision_cost": 438966781.657112
+    },
+    {
+      "pd_threshold": 0.092013,
+      "approval_rate": 0.700197,
+      "expected_default_loss": 342781516.353038,
+      "expected_decline_opportunity_cost": 124057473.269062,
+      "modeled_total_decision_cost": 466838989.6221
+    },
+    {
+      "pd_threshold": 0.099715,
+      "approval_rate": 0.770872,
+      "expected_default_loss": 424692119.721127,
+      "expected_decline_opportunity_cost": 90127843.229866,
+      "modeled_total_decision_cost": 514819962.950993
+    },
+    {
+      "pd_threshold": 0.123909,
+      "approval_rate": 0.811911,
+      "expected_default_loss": 483667690.170147,
+      "expected_decline_opportunity_cost": 71266002.914266,
+      "modeled_total_decision_cost": 554933693.084414
+    },
+    {
+      "pd_threshold": 0.159162,
+      "approval_rate": 0.869924,
+      "expected_default_loss": 579113963.442811,
+      "expected_decline_opportunity_cost": 46272506.484163,
+      "modeled_total_decision_cost": 625386469.926974
+    },
+    {
+      "pd_threshold": 0.185484,
+      "approval_rate": 0.907343,
+      "expected_default_loss": 650195879.175698,
+      "expected_decline_opportunity_cost": 31174755.978958,
+      "modeled_total_decision_cost": 681370635.154656
+    },
+    {
+      "pd_threshold": 0.274336,
+      "approval_rate": 0.954062,
+      "expected_default_loss": 765622311.782561,
+      "expected_decline_opportunity_cost": 13577310.270374,
+      "modeled_total_decision_cost": 779199622.052934
+    }
+  ],
+  "claim_boundary": "Modeled costs use explicit assumptions and are not institutional lending policy or observed profit."
+}

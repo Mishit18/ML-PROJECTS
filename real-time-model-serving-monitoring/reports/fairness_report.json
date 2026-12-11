@@ -1,0 +1,58 @@
+{
+  "decision_threshold": 0.25,
+  "gender": [
+    {
+      "segment": "F",
+      "applications": 202448,
+      "observed_default_rate": 0.069993,
+      "mean_predicted_default_probability": 0.0758,
+      "calibration_gap": 0.005807,
+      "approval_rate": 0.950644,
+      "false_positive_rate": 0.03199,
+      "false_negative_rate": 0.719901
+    },
+    {
+      "segment": "M",
+      "applications": 105059,
+      "observed_default_rate": 0.101419,
+      "mean_predicted_default_probability": 0.090738,
+      "calibration_gap": 0.010681,
+      "approval_rate": 0.92864,
+      "false_positive_rate": 0.043843,
+      "false_negative_rate": 0.684843
+    }
+  ],
+  "income_band": [
+    {
+      "segment": "high",
+      "applications": 87879,
+      "observed_default_rate": 0.071348,
+      "mean_predicted_default_probability": 0.070649,
+      "calibration_gap": 0.000699,
+      "approval_rate": 0.958625,
+      "false_positive_rate": 0.025353,
+      "false_negative_rate": 0.75008
+    },
+    {
+      "segment": "low",
+      "applications": 69559,
+      "observed_default_rate": 0.082275,
+      "mean_predicted_default_probability": 0.084325,
+      "calibration_gap": 0.002049,
+      "approval_rate": 0.936787,
+      "false_positive_rate": 0.040244,
+      "false_negative_rate": 0.680587
+    },
+    {
+      "segment": "middle",
+      "applications": 150073,
+      "observed_default_rate": 0.085505,
+      "mean_predicted_default_probability": 0.085324,
+      "calibration_gap": 0.000181,
+      "approval_rate": 0.936991,
+      "false_positive_rate": 0.04025,
+      "false_negative_rate": 0.693579
+    }
+  ],
+  "claim_boundary": "Offline public-data model-risk assessment, not a legal fairness or regulatory-compliance determination."
+}

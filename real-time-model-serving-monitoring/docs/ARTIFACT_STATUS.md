@@ -11,21 +11,27 @@
 - `.github/workflows/ci.yml`: committed CI workflow that verifies the contract,
   tests, then builds and starts the Docker image on its next remote run.
 
-## Requires the official Kaggle archive
+## Generated from the official Kaggle archive
 
-The following are intentionally not fabricated when the Home Credit archive is unavailable:
+The following were generated locally after authenticating to Kaggle and downloading
+the official competition files:
 
 - `reports/fairness_report.json`
 - `reports/policy_frontier.json`
 - `artifacts/feature_store.sqlite`
 
-After accepting the Home Credit competition terms and downloading the official
-archive, generate them with:
+`reports/generated_artifact_manifest.json` records their file hashes, feature-store
+row count, and feature-contract identity. The large source archive and SQLite store
+remain local/ignored; the manifest plus commands below make the evidence reproducible.
+
+To regenerate after accepting the Home Credit competition terms and downloading
+the official archive:
 
 ```bash
 python scripts/train_model.py --archive /absolute/path/home-credit-default-risk.zip
 python scripts/evaluate_fairness.py --archive /absolute/path/home-credit-default-risk.zip
 python scripts/backfill_feature_store.py --archive /absolute/path/home-credit-default-risk.zip
+python scripts/write_generated_artifact_manifest.py
 ```
 
 `train_model.py` writes the policy frontier and fresh feature contract as part

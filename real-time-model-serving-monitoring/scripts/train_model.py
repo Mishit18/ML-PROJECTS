@@ -19,6 +19,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MONOREPO_ROOT = PROJECT_ROOT.parent
 CREDIT_PROJECT = MONOREPO_ROOT / "credit-risk-customer-lifecycle-analytics"
 sys.path.insert(0, str(CREDIT_PROJECT))
+sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.credit_lifecycle.home_credit import build_home_credit_features  # noqa: E402
 from src.credit_lifecycle.modeling import ks_statistic  # noqa: E402
