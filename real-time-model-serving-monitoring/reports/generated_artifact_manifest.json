@@ -17,5 +17,10 @@
     "path": "reports\\policy_frontier.json",
     "bytes": 4978,
     "sha256": "3010356a24a06498d9ed90909b7e98c869f6d828c901c1c319e36b1c08dca16c"
+  },
+  "feature_store_parity_report": {
+    "path": "reports\\feature_store_parity_report.json",
+    "bytes": 403,
+    "sha256": "c468954b838db19a6ad7b5ca961eaec00f0f2c72aba1a066915dc04500896291"
   }
 }

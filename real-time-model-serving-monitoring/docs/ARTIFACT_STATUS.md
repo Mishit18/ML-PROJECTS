@@ -19,6 +19,7 @@ the official competition files:
 - `reports/fairness_report.json`
 - `reports/policy_frontier.json`
 - `artifacts/feature_store.sqlite`
+- `reports/feature_store_parity_report.json`
 
 `reports/generated_artifact_manifest.json` records their file hashes, feature-store
 row count, and feature-contract identity. The large source archive and SQLite store
@@ -31,6 +32,7 @@ the official archive:
 python scripts/train_model.py --archive /absolute/path/home-credit-default-risk.zip
 python scripts/evaluate_fairness.py --archive /absolute/path/home-credit-default-risk.zip
 python scripts/backfill_feature_store.py --archive /absolute/path/home-credit-default-risk.zip
+python scripts/verify_feature_store_parity.py --archive /absolute/path/home-credit-default-risk.zip
 python scripts/write_generated_artifact_manifest.py
 ```
 

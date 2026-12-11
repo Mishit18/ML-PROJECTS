@@ -1,0 +1,10 @@
+{
+  "rows_checked": 200,
+  "feature_count": 51,
+  "tolerance": 1e-09,
+  "mismatched_rows": 0,
+  "max_absolute_difference": 0.0,
+  "status": "pass",
+  "feature_contract_sha256": "9f06f7947d22cd0d6469e1fac9aa532e226aed7907972497aec47aa060f19670",
+  "claim_boundary": "Sampled parity between deterministic offline rebuild and local SQLite snapshots; not a live distributed feature-store test."
+}

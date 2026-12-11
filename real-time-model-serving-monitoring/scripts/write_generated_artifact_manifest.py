@@ -37,6 +37,7 @@ def main() -> None:
         "feature_store": {**file_evidence(feature_store), "applicant_rows": int(feature_rows), "distinct_contracts": int(contracts)},
         "fairness_report": file_evidence(reports / "fairness_report.json"),
         "policy_frontier": file_evidence(reports / "policy_frontier.json"),
+        "feature_store_parity_report": file_evidence(reports / "feature_store_parity_report.json"),
     }
     destination = reports / "generated_artifact_manifest.json"
     destination.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
