@@ -3,6 +3,8 @@ import numpy as np
 from src.ml_monitoring.monitoring import (
     LatencyTracker,
     compute_drift_report,
+    compute_score_drift_report,
+    empirical_ks_distance,
     population_stability_index,
     validate_feature_vector,
 )
@@ -14,8 +16,19 @@ def test_latency_tracker_reports_percentiles():
         tracker.record(value)
     report = tracker.report()
     assert report["request_count"] == 5
+    assert report["samples_retained"] == 5
     assert report["p50_ms"] == 3.0
     assert report["max_ms"] == 5.0
+
+
+def test_latency_tracker_retains_a_bounded_recent_window():
+    tracker = LatencyTracker(max_samples=2)
+    for value in [1, 2, 100]:
+        tracker.record(value)
+    report = tracker.report()
+    assert report["request_count"] == 3
+    assert report["samples_retained"] == 2
+    assert report["max_ms"] == 100.0
 
 
 def test_population_stability_index_zero_for_same_distribution():
@@ -29,6 +42,13 @@ def test_compute_drift_report_detects_shift():
     report = compute_drift_report(baseline, current, ["a", "b"])
     assert report["rows_checked"] == 4
     assert report["max_psi"] > 0
+
+
+def test_score_drift_reports_distribution_shift():
+    report = compute_score_drift_report([0.01, 0.02, 0.03, 0.04], [0.8, 0.85, 0.9, 0.95])
+    assert report["psi"] > 0
+    assert report["ks_distance"] == 1.0
+    assert empirical_ks_distance([0.1, 0.2], [0.1, 0.2]) == 0.0
 
 
 def test_validate_feature_vector_rejects_wrong_count():

@@ -23,6 +23,8 @@ sys.path.insert(0, str(CREDIT_PROJECT))
 from src.credit_lifecycle.home_credit import build_home_credit_features  # noqa: E402
 from src.credit_lifecycle.modeling import ks_statistic  # noqa: E402
 from src.credit_lifecycle.real_data import expected_calibration_error  # noqa: E402
+from src.ml_monitoring.feature_contract import build_feature_contract  # noqa: E402
+from src.ml_monitoring.policy_optimization import policy_frontier, select_min_cost_threshold  # noqa: E402
 
 
 ARTIFACT_DIR = PROJECT_ROOT / "artifacts"
@@ -124,6 +126,10 @@ def main() -> None:
     EXAMPLE_DIR.mkdir(parents=True, exist_ok=True)
     joblib.dump(model, ARTIFACT_DIR / "model.joblib")
     joblib.dump(calibrator, ARTIFACT_DIR / "calibrator.joblib")
+    feature_contract = build_feature_contract(feature_names)
+    (ARTIFACT_DIR / "feature_contract.json").write_text(
+        json.dumps(feature_contract, indent=2), encoding="utf-8"
+    )
     baseline = train_frame.sample(n=2000, random_state=42)
     (ARTIFACT_DIR / "baseline_stats.json").write_text(json.dumps({
         "feature_names": feature_names,
@@ -146,7 +152,18 @@ def main() -> None:
         "decision_threshold": 0.5,
         "metrics": metrics,
         "calibration": "isotonic fitted only on validation split",
+        "feature_contract_version": feature_contract["contract_version"],
+        "feature_contract_sha256": feature_contract["contract_sha256"],
     }
+    frontier = policy_frontier(test_probability, test_frame["AMT_CREDIT"].to_numpy())
+    policy_analysis = {
+        "assumptions": {"loss_given_default": 0.45, "opportunity_cost_rate": 0.02},
+        "recommended_threshold_under_assumptions": select_min_cost_threshold(frontier),
+        "frontier": frontier,
+        "claim_boundary": "Modeled costs use explicit assumptions and are not institutional lending policy or observed profit.",
+    }
+    (REPORT_DIR / "policy_frontier.json").write_text(json.dumps(policy_analysis, indent=2), encoding="utf-8")
+    metadata["policy_analysis_report"] = "reports/policy_frontier.json"
     (ARTIFACT_DIR / "model_metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     (EXAMPLE_DIR / "sample_request.json").write_text(
         json.dumps({"features": test_frame.iloc[0].astype(float).tolist()}, indent=2), encoding="utf-8"

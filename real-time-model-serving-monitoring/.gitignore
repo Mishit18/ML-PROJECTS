@@ -3,4 +3,7 @@ __pycache__/
 .venv/
 *.pyc
 reports/prediction_log.jsonl
+reports/decision_audit.jsonl
 reports/benchmark_*.json
+artifacts/feature_store.sqlite
+artifacts/outcomes.sqlite

@@ -2,11 +2,15 @@
 
 ## Project
 
-ML Serving and Drift Monitoring
+Governed Credit-Risk Decisioning Platform
 
 ## Data provenance
 
 307,511 Home Credit applications and 17.0M linked behavioral records.
+
+## Decisioning upgrade
+
+The deployed estimator remains a calibrated probability-of-default model. The repository now separately demonstrates a versioned prototype policy, named feature-contract validation, PII-safe decision audit metadata, SHA-256 artifact lineage, local LightGBM contribution signals, score-distribution monitoring, SQLite precomputed feature lookup, delayed-label monitoring, fairness assessment, governed promotion gates, and optional API-key protection. This is evidence of system design and testing—not a claim of real lending authorization or regulatory compliance.
 
 ## Truth boundary
 
