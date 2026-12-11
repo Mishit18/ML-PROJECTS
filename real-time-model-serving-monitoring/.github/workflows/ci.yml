@@ -20,3 +20,12 @@ jobs:
         run: python -m pytest -q
       - name: Build serving image
         run: docker build --tag credit-risk-serving:ci .
+      - name: Verify container readiness
+        run: |
+          docker run --detach --name credit-risk-serving -p 8000:8000 credit-risk-serving:ci
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8000/ready; then exit 0; fi
+            sleep 1
+          done
+          docker logs credit-risk-serving
+          exit 1

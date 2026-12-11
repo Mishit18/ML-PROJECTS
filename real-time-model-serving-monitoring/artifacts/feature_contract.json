@@ -1,0 +1,520 @@
+{
+  "contract_version": "home-credit-feature-contract-v1",
+  "feature_count": 51,
+  "feature_names": [
+    "CNT_CHILDREN",
+    "AMT_INCOME_TOTAL",
+    "AMT_CREDIT",
+    "AMT_ANNUITY",
+    "AMT_GOODS_PRICE",
+    "REGION_POPULATION_RELATIVE",
+    "DAYS_BIRTH",
+    "DAYS_EMPLOYED",
+    "DAYS_REGISTRATION",
+    "DAYS_ID_PUBLISH",
+    "OWN_CAR_AGE",
+    "CNT_FAM_MEMBERS",
+    "REGION_RATING_CLIENT",
+    "REGION_RATING_CLIENT_W_CITY",
+    "HOUR_APPR_PROCESS_START",
+    "EXT_SOURCE_1",
+    "EXT_SOURCE_2",
+    "EXT_SOURCE_3",
+    "OBS_30_CNT_SOCIAL_CIRCLE",
+    "DEF_30_CNT_SOCIAL_CIRCLE",
+    "DAYS_LAST_PHONE_CHANGE",
+    "age_years",
+    "employment_years",
+    "credit_income_ratio",
+    "annuity_income_ratio",
+    "credit_term_proxy",
+    "external_score_mean",
+    "bureau_credits",
+    "bureau_active_credits",
+    "bureau_overdue_credits",
+    "bureau_days_credit_mean",
+    "bureau_days_credit_min",
+    "bureau_credit_sum",
+    "bureau_debt_sum",
+    "bureau_overdue_sum",
+    "previous_applications",
+    "previous_approval_rate",
+    "previous_refusal_rate",
+    "previous_days_decision_mean",
+    "previous_credit_mean",
+    "previous_annuity_mean",
+    "previous_payment_count_mean",
+    "previous_credit_gap_mean",
+    "installment_count",
+    "installment_late_count",
+    "installment_underpaid_count",
+    "installment_late_rate",
+    "installment_underpaid_rate",
+    "installment_days_late_mean",
+    "installment_payment_ratio_mean",
+    "bureau_debt_ratio"
+  ],
+  "definitions": [
+    {
+      "name": "CNT_CHILDREN",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "AMT_INCOME_TOTAL",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "AMT_CREDIT",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "AMT_ANNUITY",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "AMT_GOODS_PRICE",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "REGION_POPULATION_RELATIVE",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "DAYS_BIRTH",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "DAYS_EMPLOYED",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "DAYS_REGISTRATION",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "DAYS_ID_PUBLISH",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "OWN_CAR_AGE",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "CNT_FAM_MEMBERS",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "REGION_RATING_CLIENT",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "REGION_RATING_CLIENT_W_CITY",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "HOUR_APPR_PROCESS_START",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "EXT_SOURCE_1",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "EXT_SOURCE_2",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "EXT_SOURCE_3",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "OBS_30_CNT_SOCIAL_CIRCLE",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "DEF_30_CNT_SOCIAL_CIRCLE",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "DAYS_LAST_PHONE_CHANGE",
+      "source": "application_train.csv",
+      "definition": "Numeric field on the current loan application.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "age_years",
+      "source": "derived",
+      "definition": "Applicant age derived from DAYS_BIRTH.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "employment_years",
+      "source": "derived",
+      "definition": "Employment duration derived from DAYS_EMPLOYED after sentinel handling.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "credit_income_ratio",
+      "source": "derived",
+      "definition": "Requested credit divided by total income.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "annuity_income_ratio",
+      "source": "derived",
+      "definition": "Loan annuity divided by total income.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "credit_term_proxy",
+      "source": "derived",
+      "definition": "Requested credit divided by annuity.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "external_score_mean",
+      "source": "derived",
+      "definition": "Mean of EXT_SOURCE_1, EXT_SOURCE_2 and EXT_SOURCE_3.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "bureau_credits",
+      "source": "bureau.csv",
+      "definition": "Applicant-level aggregation of external bureau history.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "bureau_active_credits",
+      "source": "bureau.csv",
+      "definition": "Applicant-level aggregation of external bureau history.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "bureau_overdue_credits",
+      "source": "bureau.csv",
+      "definition": "Applicant-level aggregation of external bureau history.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "bureau_days_credit_mean",
+      "source": "bureau.csv",
+      "definition": "Applicant-level aggregation of external bureau history.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "bureau_days_credit_min",
+      "source": "bureau.csv",
+      "definition": "Applicant-level aggregation of external bureau history.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "bureau_credit_sum",
+      "source": "bureau.csv",
+      "definition": "Applicant-level aggregation of external bureau history.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "bureau_debt_sum",
+      "source": "bureau.csv",
+      "definition": "Applicant-level aggregation of external bureau history.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "bureau_overdue_sum",
+      "source": "bureau.csv",
+      "definition": "Applicant-level aggregation of external bureau history.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "previous_applications",
+      "source": "previous_application.csv",
+      "definition": "Applicant-level aggregation of prior internal applications.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "previous_approval_rate",
+      "source": "previous_application.csv",
+      "definition": "Applicant-level aggregation of prior internal applications.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "previous_refusal_rate",
+      "source": "previous_application.csv",
+      "definition": "Applicant-level aggregation of prior internal applications.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "previous_days_decision_mean",
+      "source": "previous_application.csv",
+      "definition": "Applicant-level aggregation of prior internal applications.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "previous_credit_mean",
+      "source": "previous_application.csv",
+      "definition": "Applicant-level aggregation of prior internal applications.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "previous_annuity_mean",
+      "source": "previous_application.csv",
+      "definition": "Applicant-level aggregation of prior internal applications.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "previous_payment_count_mean",
+      "source": "previous_application.csv",
+      "definition": "Applicant-level aggregation of prior internal applications.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "previous_credit_gap_mean",
+      "source": "previous_application.csv",
+      "definition": "Applicant-level aggregation of prior internal applications.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "installment_count",
+      "source": "installments_payments.csv",
+      "definition": "Applicant-level aggregation of repayment events.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "installment_late_count",
+      "source": "installments_payments.csv",
+      "definition": "Applicant-level aggregation of repayment events.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "installment_underpaid_count",
+      "source": "installments_payments.csv",
+      "definition": "Applicant-level aggregation of repayment events.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "installment_late_rate",
+      "source": "installments_payments.csv",
+      "definition": "Applicant-level aggregation of repayment events.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "installment_underpaid_rate",
+      "source": "installments_payments.csv",
+      "definition": "Applicant-level aggregation of repayment events.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "installment_days_late_mean",
+      "source": "installments_payments.csv",
+      "definition": "Applicant-level aggregation of repayment events.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "installment_payment_ratio_mean",
+      "source": "installments_payments.csv",
+      "definition": "Applicant-level aggregation of repayment events.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    },
+    {
+      "name": "bureau_debt_ratio",
+      "source": "derived",
+      "definition": "Aggregated bureau debt divided by aggregated bureau credit.",
+      "data_type": "float",
+      "missing_value_policy": "training_median_imputation",
+      "freshness_requirement": "available at application decision time",
+      "point_in_time_rule": "use only records available on or before the application decision time"
+    }
+  ],
+  "contract_sha256": "9f06f7947d22cd0d6469e1fac9aa532e226aed7907972497aec47aa060f19670",
+  "parity_rule": "offline and online paths must produce all and only these names in this order"
+}
