@@ -64,6 +64,40 @@ class Trainer:
         self.best_checkpoint_name = 'model_best.pt'
         self.target_perplexity = config.get('target_perplexity')
         self.should_stop = False
+        self.start_epoch = 0
+
+    @staticmethod
+    def rng_state():
+        state = {'torch': torch.get_rng_state(), 'cuda': torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None}
+        return state
+
+    @staticmethod
+    def restore_rng_state(state):
+        if not state:
+            return
+        if state.get('torch') is not None:
+            # map_location=device can move this CPU-generator state to CUDA.
+            torch.set_rng_state(state['torch'].cpu())
+        if torch.cuda.is_available() and state.get('cuda') is not None:
+            torch.cuda.set_rng_state_all([item.cpu() for item in state['cuda']])
+
+    def resume_from_checkpoint(self, path):
+        """Resume an epoch-boundary checkpoint with optimizer, schedule and RNG state."""
+        checkpoint = torch.load(path, map_location=self.device, weights_only=False)
+        self.model.load_state_dict(checkpoint['model_state_dict'])
+        self.optimizer.load_state_dict(checkpoint['optimizer_state_dict'])
+        if self.scheduler is not None and checkpoint.get('scheduler_state_dict') is not None:
+            self.scheduler.load_state_dict(checkpoint['scheduler_state_dict'])
+        self.step = int(checkpoint['step'])
+        self.epoch = int(checkpoint['epoch'])
+        self.start_epoch = self.epoch + 1
+        self.train_losses = list(checkpoint.get('train_losses', []))
+        self.val_metrics = list(checkpoint.get('val_metrics', []))
+        self.tokens_trained = int(checkpoint.get('tokens_trained', 0))
+        self.best_val_loss = float(checkpoint.get('best_val_loss', float('inf')))
+        self.best_checkpoint_name = checkpoint.get('best_checkpoint_name') or self.best_checkpoint_name
+        self.restore_rng_state(checkpoint.get('rng_state'))
+        logging.info(f"Resumed epoch-boundary checkpoint {path} at epoch {self.epoch + 1}, step {self.step}")
     
     def train_step(self, batch):
         """Single training step."""
@@ -104,14 +138,14 @@ class Trainer:
         if self.scheduler is not None:
             self.scheduler.step()
     
-    def train(self, num_epochs):
+    def train(self, num_epochs, stop_after_epoch=None):
         """Main training loop."""
         logging.info(f"\nTraining for {num_epochs} epochs")
         logging.info(f"Device: {self.device} | Mixed Precision: {self.use_amp}")
         
         self.model.train()
         
-        for epoch in range(num_epochs):
+        for epoch in range(self.start_epoch, num_epochs):
             self.epoch = epoch
             logging.info(f"\n{'='*60}\nEpoch {epoch + 1}/{num_epochs}\n{'='*60}")
             
@@ -205,6 +239,9 @@ class Trainer:
                     logging.info(f"Target perplexity {self.target_perplexity:.2f} reached at epoch {epoch + 1}.")
                     self.should_stop = True
             self.save_checkpoint(f'checkpoint_epoch_{epoch + 1}.pt')
+            if stop_after_epoch is not None and epoch + 1 >= stop_after_epoch:
+                logging.info(f"Intentional interruption after epoch {epoch + 1}.")
+                return
             if self.should_stop:
                 logging.info("Stopping early after reaching target perplexity.")
                 break
@@ -227,6 +264,7 @@ class Trainer:
             'tokens_trained': self.tokens_trained,
             'best_val_loss': self.best_val_loss,
             'best_checkpoint_name': self.best_checkpoint_name if self.best_val_loss < float('inf') else None,
+            'rng_state': self.rng_state(),
             'config': self.config,
             'full_config': self.full_config,
         }, path)
@@ -265,10 +303,22 @@ def main():
                         help='Allow synthetic fallback only for smoke testing when dataset download fails')
     parser.add_argument('--init-from-checkpoint', type=str, default=None,
                         help='Initialize model weights from a checkpoint but start a fresh optimizer/schedule')
+    parser.add_argument('--resume-from', type=str, default=None,
+                        help='Resume an epoch-boundary checkpoint with optimizer, scheduler and RNG state')
+    parser.add_argument('--stop-after-epoch', type=int, default=None,
+                        help='Test-only intentional stop after a completed epoch; resume with the same config')
+    parser.add_argument('--run-name', type=str, default=None,
+                        help='Override tracker run name without changing model/training settings')
+    parser.add_argument('--checkpoint-dir', type=str, default=None,
+                        help='Override checkpoint directory without changing model/training settings')
     args = parser.parse_args()
     
     with open(args.config, 'r') as f:
         config = yaml.safe_load(f)
+    if args.run_name:
+        config['training']['run_name'] = args.run_name
+    if args.checkpoint_dir:
+        config['training']['checkpoint_dir'] = args.checkpoint_dir
     
     set_seed(args.seed)
     device = get_device()
@@ -292,6 +342,8 @@ def main():
     
     model_config = GPTConfig(**config['model'])
     model = GPT(model_config).to(device)
+    if args.init_from_checkpoint and args.resume_from:
+        parser.error('--init-from-checkpoint and --resume-from are mutually exclusive')
     if args.init_from_checkpoint:
         checkpoint = torch.load(args.init_from_checkpoint, map_location=device, weights_only=False)
         model.load_state_dict(checkpoint['model_state_dict'])
@@ -315,7 +367,9 @@ def main():
     )
     
     trainer = Trainer(model, train_loader, val_loader, optimizer, scheduler, device, config['training'], config)
-    trainer.train(num_epochs=config['training']['num_epochs'])
+    if args.resume_from:
+        trainer.resume_from_checkpoint(args.resume_from)
+    trainer.train(num_epochs=config['training']['num_epochs'], stop_after_epoch=args.stop_after_epoch)
 
 
 if __name__ == '__main__':

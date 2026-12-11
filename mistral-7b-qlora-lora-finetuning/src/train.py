@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import inspect
 from pathlib import Path
 
 from transformers import TrainingArguments, set_seed
@@ -30,7 +31,8 @@ def main() -> None:
     model, tokenizer = load_model_and_tokenizer(config)
     dataset = load_and_format_dataset(config)
 
-    training_args = TrainingArguments(
+    strategy_kwarg = "evaluation_strategy" if "evaluation_strategy" in inspect.signature(TrainingArguments).parameters else "eval_strategy"
+    training_kwargs = dict(
         output_dir=config.output_dir,
         run_name=config.run_name,
         num_train_epochs=config.num_train_epochs,
@@ -50,11 +52,12 @@ def main() -> None:
         optim=config.optim,
         bf16=config.bnb_4bit_compute_dtype == "bfloat16",
         fp16=config.bnb_4bit_compute_dtype == "float16",
-        evaluation_strategy="steps",
         save_strategy="steps",
         report_to=[] if config.report_to == "none" else [config.report_to],
         remove_unused_columns=True,
     )
+    training_kwargs[strategy_kwarg] = "steps"
+    training_args = TrainingArguments(**training_kwargs)
 
     trainer = SFTTrainer(
         model=model,

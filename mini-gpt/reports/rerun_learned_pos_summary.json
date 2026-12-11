@@ -1,0 +1,16 @@
+{
+  "checkpoint": "checkpoints\\rerun_learned_pos\\model_best.pt",
+  "step": 468,
+  "epoch": 3,
+  "tokens_trained": 3055551,
+  "final_train_loss": 3.4548399448394775,
+  "final_val_loss": 3.2212426181276292,
+  "final_perplexity": 25.059239908139617,
+  "best_val_loss": 3.2212426181276292,
+  "best_perplexity": 25.059239908139617,
+  "num_train_loss_points": 468,
+  "num_val_points": 4,
+  "synthetic": false,
+  "dataset": "tinystories",
+  "run_name": "rerun_learned_pos"
+}
